@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: 'JSP-000814: Average First-Passage and Eventual Balance Thresholds for Quadratic-Character Partial
+    Sums (Erdős #981)'
+  description: 'Unconditional Lean 4 formalization of both standard formulations of Erdős Problem #981
+    (JSP-000814): for every ε > 0, the sum over primes p < x of the first-passage balance threshold f''_ε(p)
+    (Tang–Zhang [TaZh25]) and of the eventual balance threshold f_ε(p) (Elliott [El69]) are each asymptotic
+    to c_ε · x / log x for a strictly positive constant c_ε > 0.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11L40
+  - 11N37
+  - 68V20
+sources:
+- title: Average first-passage times for character sums
+  authors:
+  - Quanyu Tang
+  - Hao Zhang
+  type: paper
+  location: https://arxiv.org/abs/2512.24631
+  relationship: formalizes
+  note: Theorem 1.1 establishes the first-passage threshold f'_ε(p) asymptotic for all ε > 0.
+- title: A conjecture of Erdős concerning character sums
+  authors:
+  - P. D. T. A. Elliott
+  type: paper
+  location: https://www.erdosproblems.com/bibs/El69
+  relationship: formalizes
+  note: Indag. Math. 31 (1969), 164-171; establishes the eventual threshold f_ε(p) asymptotic.
+- title: 'Erdős Problem #981'
+  type: other
+  location: https://www.erdosproblems.com/981
+  relationship: background
+  note: Problem statement and bibliography.
+status:
+  scope: Complete unconditional proof for all real ε > 0 covering both first-passage (f'_ε) and eventual
+    (f_ε) formulations, matching FormalConjectures/ErdosProblems/981.lean definitionally.
+  proof_commit: 07fe69184e578dd34708b0a401f968349eb13534
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos981.erdos_981.variants.first_time
+  - Erdos981.erdos_981
+  - JSP000814.erdos_981_first_time
+  - JSP000814.erdos_981
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are kernel-checked
+      with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, standard
+    axioms only); independent maintainer review pending.
