@@ -13,7 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import JSP000814
+module
+
+public import JSP000814
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # Independent Semantic Bridge for JSP-000814 (`[TaZh25]` & `[El69]`)
@@ -26,6 +29,8 @@ Verifies without modifying any file of proof commit `07fe69184e578dd34708b0a401f
    and explicit $\ell \ge 1$ domain bounds in Tang–Zhang (`arXiv:2512.24631`, Theorem 1.1) and
    Elliott (`Indag. Math. 31 (1969)`, Conjecture 1.1 / Theorem).
 -/
+
+@[expose] public section
 
 namespace JSP000814Audit
 
