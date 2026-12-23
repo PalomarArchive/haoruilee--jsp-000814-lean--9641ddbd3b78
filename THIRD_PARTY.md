@@ -47,3 +47,9 @@ character partial sums over primes).
   Indag. Math. 31 (1969), 164–171. Resolves the eventual-threshold formulation
   $f_\varepsilon(p) = \min\{m \ge 1 : \forall N \ge m,\ S_N(p) < \varepsilon N\}$, proving
   $\sum_{p \le x} f_\varepsilon(p) \sim C_\varepsilon \frac{x}{\log x}$ with $C_\varepsilon > 0$.
+
+### Vendored `TauCeti` Minimal Slice (`palomar-v4.36.0`)
+
+- **Source**: `https://github.com/TauCetiProject/TauCeti` at commit `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`
+- **License**: Apache License 2.0 (full license text copied to `licenses/TauCeti-Apache-2.0.txt`)
+- **Scope**: **434** unmodified `.lean` files forming the exact transitive `TauCeti` import closure of `Solution` / `JSP000814` / `verification.SemanticBridge` (eliminating the full 33,922-file `TauCeti` repository dependency).
