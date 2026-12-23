@@ -4,24 +4,27 @@ This repository contains an original, clean-room Lean 4 formalization of **JSP-0
 (Erdős Problem #981: average first-passage and eventual balance thresholds for quadratic
 character partial sums over primes).
 
-## Upstream Lean Libraries (Imported via Lake)
+## Upstream Lean Libraries
 
-1. **`google-deepmind/formal-papers` (`PaperLib`)**
+1. **`google-deepmind/formal-papers` (`PaperLib` — minimal vendored slice)**
    - URL: https://github.com/google-deepmind/formal-papers
    - Commit: `91adefe6461210c45db016e24d90cbff62062886`
-   - License: Apache License 2.0 (Copyright 2026 Google LLC)
-   - Modules imported as library dependencies:
+   - License: Apache License 2.0 (Copyright 2026 Google LLC / The PaperLib contributors)
+   - Vendoring: On the `palomar-v4.36.0` branch, the minimal unmodified transitive `PaperLib/`
+     closure (35 `.lean` files under `PaperLib/` plus the empty `PaperLib.lean` module root, 1.9 MB) is vendored directly so verification
+     does not pull the full `FormalPapers` monorepo (`cslib` / `cslib-frontier`). Key entry
+     modules:
      - `PaperLib.NumberTheory.LFunctions.BurgessPrimeBound` (Burgess prime character sum sub-quarter power saving)
      - `PaperLib.NumberTheory.Analytic.PolyaVinogradov` (Pólya–Vinogradov inequality)
      - `PaperLib.NumberTheory.Sieve.ProgressionAsymptotic` (unconditional Siegel–Walfisz theorem for primes in arithmetic progressions)
      - `PaperLib.NumberTheory.ArithmeticFunction.DivisorAsymptotics` (divisor-count power bounds)
 
-2. **`TauCetiProject/TauCeti`** (transitive dependency of `FormalPapers`)
+2. **`TauCetiProject/TauCeti`** (pinned directly via Lake)
    - URL: https://github.com/TauCetiProject/TauCeti
    - Revision: `v4.36.0` (`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`)
    - License: Apache License 2.0
 
-3. **`leanprover-community/mathlib4`** (transitive dependency of `FormalPapers`)
+3. **`leanprover-community/mathlib4`** (pinned directly via Lake)
    - URL: https://github.com/leanprover-community/mathlib4
    - Revision: `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`)
    - License: Apache License 2.0
